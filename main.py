@@ -10,6 +10,8 @@ LIMIT = 199
 
 def run():
     sentence = DEFENSE.strip()
+    if not sentence:
+        raise SystemExit("defense is only white space; the gate requires text")
     count = len(sentence)
     if count < 1 or count > LIMIT:
         raise SystemExit(f"defense is {count} chars; the gate allows 1-{LIMIT}")
